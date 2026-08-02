@@ -13,7 +13,7 @@ from telegram.error import TelegramError
 
 # --- Configuration ---
 BOT_TOKEN = os.getenv("BOT_TOKEN")
-ADMIN_ID = int(os.getenv("ADMIN_ID", "5536833682"))
+ADMIN_ID = int(os.getenv("ADMIN_ID", "5077408099"))
 DB_FILE = "users_db.json"
 
 # လက်ရှိ Run နေဆဲ Process များကို သိမ်းဆည်းရန်
