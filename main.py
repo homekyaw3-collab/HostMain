@@ -12,7 +12,9 @@ from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQu
 from telegram.error import TelegramError
 
 # --- Configuration ---
-BOT_TOKEN = os.getenv("8753769866:AAH9e_e-cdbWwj-TZAxcwTcssLa1lCg9nhk")
+# အောက်ပါအတိုင်း ပြင်ရေးပါ
+BOT_TOKEN = "8753769866:AAH9e_e-cdbWwj-TZAxcwTcssLa1lCg9nhk"
+
 ADMIN_ID = int(os.getenv("ADMIN_ID", "5077408099"))
 DB_FILE = "users_db.json"
 
@@ -79,22 +81,14 @@ async def handle_document(update: Update, context: ContextTypes.DEFAULT_TYPE):
         
     document = update.message.document
     if not document or not document.file_name: return
-    
-    # .py ဖိုင်အပြင် .zip သို့မဟုတ် utils.py ဖိုင်ပါ လက်ခံနိုင်ရန် စစ်ဆေးချက်
-    if not (document.file_name.endswith('.py') or document.file_name == 'utils.py'):
-        await update.message.reply_text("❌ ကျေးဇူးပြု၍ Python (.py) ဖိုင် သို့မဟုတ် `utils.py` ကိုသာ ပို့ပေးပါ။"); return
+    if not document.file_name.endswith('.py'):
+        await update.message.reply_text("❌ ကျေးဇူးပြု၍ Python (.py) ဖိုင်ကိုသာ ပို့ပေးပါ။"); return
         
     file_name = f"admin_{int(time.time())}_{document.file_name}"
     file = await context.bot.get_file(document.file_id)
     await file.download_to_drive(file_name)
     full_path = os.path.abspath(file_name)
         
-    # အကယ်၍ utils.py ကို တင်လိုက်တာဆိုရင် ပင်မ directory ထဲမှာ utils.py အဖြစ် သိမ်းပေးမယ်
-    if document.file_name == 'utils.py':
-        os.rename(full_path, "utils.py")
-        await update.message.reply_text("✅ `utils.py` ဖိုင်ကို အောင်မြင်စွာ တင်ပြီးပါပြီ။ ယခုမှစ၍ script များက ၎င်းကို တိုက်ရိုက်အသုံးပြုနိုင်ပါပြီ။")
-        return
-
     msg_file_key = f"file_{update.message.message_id}"
     context.user_data[msg_file_key] = full_path
     
@@ -144,6 +138,7 @@ async def button_click(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if user_id in running_processes and file_path in running_processes[user_id]:
             p_info = running_processes[user_id][file_path]
             try:
+                # မလိုအပ်တဲ့ data တွေ မကျန်အောင် ရပ်လိုက်တာနဲ့ PID Group တစ်ခုလုံးကို အပြတ် Kill ပစ်မယ်
                 os.killpg(os.getpgid(p_info["process"].pid), signal.SIGKILL)
                 p_info["process"].wait()
             except: pass
