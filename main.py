@@ -12,7 +12,7 @@ from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQu
 from telegram.error import TelegramError
 
 # --- Configuration ---
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+BOT_TOKEN = os.getenv("8753769866:AAH9e_e-cdbWwj-TZAxcwTcssLa1lCg9nhk")
 ADMIN_ID = int(os.getenv("ADMIN_ID", "5077408099"))
 DB_FILE = "users_db.json"
 
