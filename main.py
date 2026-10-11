@@ -13,7 +13,7 @@ from telegram.error import TelegramError
 
 # --- Configuration ---
 # အောက်ပါအတိုင်း ပြင်ရေးပါ
-BOT_TOKEN = "8753769866:AAH9e_e-cdbWwj-TZAxcwTcssLa1lCg9nhk"
+BOT_TOKEN = "8220964636:AAGFKoGaYCWUwf6ZurNna837COWl66R4nxc"
 
 ADMIN_ID = int(os.getenv("ADMIN_ID", "5077408099"))
 DB_FILE = "users_db.json"
