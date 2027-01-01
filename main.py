@@ -29,7 +29,7 @@ from telegram.error import TelegramError
 
 # --- Configuration ---
 # အောက်ပါအတိုင်း ပြင်ရေးပါ
-BOT_TOKEN = os.getenv("BOT_TOKEN", "9032071355:AAFTF_M5YYPT7Xktis8XSfR98VQW97rUn98")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "9292938207:AAF2PTtfiyacrwChzb10uNMqYg7gJ_Uvj9k")
 
 ADMIN_ID = int(os.getenv("ADMIN_ID", "5077408099"))
 DB_FILE = "users_db.json"
